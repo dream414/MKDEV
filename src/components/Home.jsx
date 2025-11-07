@@ -44,7 +44,7 @@ const Home = () => {
         <div className="space-x-4">
 
         <motion.a
-          href="https://protfolio-cv.my.canva.site/"
+          href="https://www.canva.com/design/DAG39Ozf4No/bxT0YmSH5dGPinAilZki4g/view?utm_content=DAG39Ozf4No&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h76f0ce2ab0"
           className="inline-block px-6 py-3 cursor-pointer bg-white text-orange-600 hover:text-white font-medium rounded-lg shadow-md hover:bg-orange-700 transition"
           whileHover={{ scale: 1.05 }}
         >
