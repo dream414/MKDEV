@@ -1,61 +1,173 @@
-// Header.jsx
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { FaBars, FaTimes } from "react-icons/fa";
 
-const Header = ({ darkMode, setDarkMode }) => {
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FaBars,
+  FaTimes,
+  FaEnvelope,
+} from "react-icons/fa";
+
+const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const colorAnimation = {
+    duration: 4,
+    repeat: Infinity,
+    ease: "linear",
+    times: [0, 0.5, 0.5, 1],
+  };
 
   return (
-    <motion.header
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 w-full z-50 px-6 py-4 flex items-center justify-between 
-        bg-gradient-to-r from-orange-500 to-red-600 text-white shadow-md`}
+    <header
+      className={`
+        fixed top-0 left-0 w-full z-50
+        px-5 sm:px-8 lg:px-14 py-4
+        transition-all duration-500 ease-in-out
+        ${
+          isScrolled
+            ? "bg-[rgba(245,158,11,0.12)] backdrop-blur-2xl border-b border-white/15 shadow-[0_5px_25px_rgba(0,0,0,0.08)]"
+            : "bg-[#F59E0B] shadow-[0_5px_30px_rgba(245,158,11,0.35)]"
+        }
+      `}
     >
-      {/* Left side: Logo */}
-      <div className="font-bold md:text-2xl text-lg">My Portfolio</div>
+      <div className="flex items-center justify-between">
+        {/* Website Heading */}
+        <div className="relative">
+          <h1
+            className="
+              font-['Merriweather']
+              text-lg sm:text-xl lg:text-2xl
+              font-medium tracking-tight
+              text-white
+              drop-shadow-[0_2px_5px_rgba(0,0,0,0.35)]
+            "
+          >
+            Creative Digital Projects
+          </h1>
 
-      {/* Right side: Menu + Dark Mode */}
-      <div className="flex items-center space-x-4">
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-6">
-          <a href="#home" className="hover:text-yellow-300 transition">Home</a>
-          <a href="#about" className="hover:text-yellow-300 transition">About</a>
-          <a href="#services" className="hover:text-yellow-300 transition">Services</a>
-          <a href="#projects" className="hover:text-yellow-300 transition">Projects</a>
-        </nav>
-
-        {/* Mobile Menu Icon */}
-        <div
-          className="md:hidden text-2xl cursor-pointer"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
+          <div className="h-[2px] mt-1 w-full bg-white rounded-full" />
         </div>
 
-        {/* Dark/Light Mode Button (last on right side) */}
+        {/* Desktop Contact Button */}
+        <div className="hidden md:block">
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.96 }}
+            className="
+              relative overflow-hidden
+              flex items-center gap-2
+              px-7 py-3 rounded-full
+              text-white font-semibold
+              border border-white/50
+              shadow-lg
+            "
+          >
+            {/* Blue Background */}
+            <motion.span
+              className="absolute inset-0 bg-blue-700"
+              animate={{ opacity: [1, 1, 0, 0] }}
+              transition={colorAnimation}
+            />
+
+            {/* Orange Background */}
+            <motion.span
+              className="absolute inset-0 bg-orange-600"
+              animate={{ opacity: [0, 0, 1, 1] }}
+              transition={colorAnimation}
+            />
+
+            <span className="relative z-10 flex items-center gap-2">
+              <FaEnvelope />
+              Contact Me
+            </span>
+          </motion.a>
+        </div>
+
+        {/* Mobile Menu Toggle */}
         <button
-          onClick={() => setDarkMode(!darkMode)}
-          className="px-3 py-1  text-orange-600 font-semibold shadow hover:scale-105 transition"
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="
+            md:hidden text-white text-2xl
+            p-2 rounded-lg
+            hover:bg-white/20
+            transition-colors duration-300
+          "
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
         >
-          {darkMode ? "☀️" : "🌙"}
+          {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
-      {menuOpen && (
-        <div className="absolute top-full left-0 w-full bg-gradient-to-r from-orange-500 to-red-600 shadow-lg md:hidden">
-          <ul className="flex flex-col items-center space-y-4 py-6">
-            <li><a href="#home" onClick={() => setMenuOpen(false)}>Home</a></li>
-            <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
-            <li><a href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
-            <li><a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a></li>
-          </ul>
-        </div>
-      )}
-    </motion.header>
+      {/* Mobile Dropdown */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="
+              md:hidden overflow-hidden
+              mt-4 p-4 rounded-xl
+              bg-[#F59E0B]/90
+              backdrop-blur-xl
+              border border-white/30
+              shadow-xl
+            "
+          >
+            <motion.a
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+              whileTap={{ scale: 0.96 }}
+              className="
+                relative overflow-hidden
+                flex items-center justify-center gap-2
+                w-full py-3 rounded-lg
+                text-white font-semibold
+                border border-white/40
+              "
+            >
+              <motion.span
+                className="absolute inset-0 bg-blue-700"
+                animate={{ opacity: [1, 1, 0, 0] }}
+                transition={colorAnimation}
+              />
+
+              <motion.span
+                className="absolute inset-0 bg-orange-600"
+                animate={{ opacity: [0, 0, 1, 1] }}
+                transition={colorAnimation}
+              />
+
+              <span className="relative z-10 flex items-center gap-2">
+                <FaEnvelope />
+                Contact Me
+              </span>
+            </motion.a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 
