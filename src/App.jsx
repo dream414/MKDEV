@@ -8,6 +8,7 @@ import Contact from "./components/Contact"; // ✅ missing tha
 import "./App.css";
 import Footer from "./components/Footer";
 import ProjectsSection from "./components/ProjectsSection";
+import BackToPortfolio from "./components/BackToPortfolio";
 
 function App() {
  
@@ -21,6 +22,7 @@ function App() {
         {/* <Services /> */}
         <ProjectsSection />
       {/* <ToolsPanel/> */}
+      <BackToPortfolio/>
         <Contact /> 
         <Footer/>
       </main>
